@@ -1,0 +1,10 @@
+# Puzzle inputs and examples: AoC asks that they not be shared publicly.
+/inputs/*
+!/inputs/.gitkeep
+
+# Session cookie for scripts/new_day.sh
+/.aoc_session
+
+# Build output
+/build/
+/.cache/
