@@ -8,3 +8,15 @@
 # Build output
 /build/
 /.cache/
+
+# clangd / compile_commands symlink if you make one at the root
+/compile_commands.json
+
+# Editors and OS
+*.swp
+*~
+.idea/
+.DS_Store
+
+# Local Claude Code settings
+.claude/settings.local.json
