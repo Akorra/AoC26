@@ -20,3 +20,6 @@
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Reference solutions (local only)
+*.solutions.cpp

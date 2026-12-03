@@ -39,4 +39,17 @@ foreach(dir IN LISTS _aoc_day_dirs)
                      -DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/inputs/${day}.example.txt
                      -DANSWERS=${dir}/example.ans
                      -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/CheckAnswers.cmake)
+
+    # Optional reference solution, days/dayNN/dayNN.solutions.cpp (gitignored,
+    # so only built where it exists). Checked against the same example answers.
+    if(EXISTS "${dir}/${day}.solutions.cpp")
+        add_executable(${day}_solutions "${dir}/${day}.solutions.cpp")
+        target_link_libraries(${day}_solutions PRIVATE aoc aoc_warnings aoc_sanitizers)
+        add_test(NAME ${day}_solutions_example
+                 COMMAND ${CMAKE_COMMAND}
+                         -DEXE=$<TARGET_FILE:${day}_solutions>
+                         -DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/inputs/${day}.example.txt
+                         -DANSWERS=${dir}/example.ans
+                         -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/CheckAnswers.cmake)
+    endif()
 endforeach()
